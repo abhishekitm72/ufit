@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Builds & coverage
+dist/
+coverage/
+
+# Environment (commit only .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

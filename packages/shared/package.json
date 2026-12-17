@@ -1,0 +1,17 @@
+{
+  "name": "@ufit/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Constants and validation schemas shared by the web app and the API",
+  "type": "module",
+  "exports": {
+    "./constants": "./src/constants/index.js",
+    "./schemas": "./src/schemas/index.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

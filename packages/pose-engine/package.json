@@ -1,0 +1,16 @@
+{
+  "name": "@ufit/pose-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-free rep counting and form checks over pose landmarks. Runs in the browser (live) and in Node (verification).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ufit/shared": "*"
+  }
+}
