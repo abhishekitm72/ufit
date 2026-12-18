@@ -14,6 +14,9 @@ function normalise(err) {
     }));
     return ApiError.validation(details);
   }
+  if (err instanceof mongoose.Error.MongooseServerSelectionError) {
+    return ApiError.serviceUnavailable();
+  }
   if (err instanceof mongoose.Error.CastError) {
     return ApiError.badRequest(`Invalid value for ${err.path}`);
   }

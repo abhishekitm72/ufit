@@ -24,9 +24,15 @@ export default defineConfig([
     },
   },
 
-  // Node: API, shared packages, tooling config
+  // Node: API, its Vercel Function, shared packages, tooling config
   {
-    files: ['apps/api/**/*.js', 'packages/**/*.js', '*.config.js', 'apps/*/*.config.js'],
+    files: [
+      'apps/api/**/*.js',
+      'api/**/*.js',
+      'packages/**/*.js',
+      '*.config.js',
+      'apps/*/*.config.js',
+    ],
     languageOptions: { globals: globals.node },
   },
 

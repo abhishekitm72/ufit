@@ -49,4 +49,8 @@ export class ApiError extends Error {
   static internal(message = 'Something went wrong on our side. Please try again.') {
     return new ApiError(500, message, { code: ERROR_CODES.INTERNAL_ERROR });
   }
+
+  static serviceUnavailable(message = 'UFit is temporarily unavailable. Please try again soon.') {
+    return new ApiError(503, message, { code: ERROR_CODES.SERVICE_UNAVAILABLE });
+  }
 }

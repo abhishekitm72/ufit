@@ -3,7 +3,7 @@ import { LANDMARK_INDEX } from '../../src/landmarks.js';
 const toRad = (deg) => (deg * Math.PI) / 180;
 
 /** 33 landmarks, all at the origin and fully visible. */
-export function blankPose(visibility = 1) {
+function blankPose(visibility = 1) {
   return Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0, visibility }));
 }
 

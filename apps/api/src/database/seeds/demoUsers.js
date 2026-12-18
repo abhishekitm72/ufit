@@ -2,7 +2,7 @@ import { ROLES } from '@ufit/shared/constants';
 
 /**
  * Sign-in accounts for local development and demos. They share one password,
- * published in the README, so the demo seed refuses to run in production.
+ * published in the README, so the demo seed only writes to a local database.
  */
 export const DEMO_PASSWORD = 'Demo@12345';
 

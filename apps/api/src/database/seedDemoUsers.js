@@ -4,6 +4,7 @@ import { logger } from '#config/logger.js';
 import { connectDatabase, disconnectDatabase } from '#config/database.js';
 import { hashPassword } from '#core/security/password.js';
 import { User } from '#modules/users/user.model.js';
+import { isLocalDatabase } from './isLocalDatabase.js';
 import { DEMO_PASSWORD, demoClient, demoCoach } from './seeds/demoUsers.js';
 
 /**
@@ -11,8 +12,9 @@ import { DEMO_PASSWORD, demoClient, demoCoach } from './seeds/demoUsers.js';
  * DEMO_PASSWORD. Rerunning resets their name, role, coach and password.
  */
 async function seedDemoUsers() {
-  if (env.isProduction) {
-    throw new Error('Demo users have a published password: refusing to create them in production');
+  // The password is published, so these accounts only ever go into a local database
+  if (env.isProduction || !isLocalDatabase(env.MONGODB_URI)) {
+    throw new Error('Demo users have a published password: refusing to seed a non-local database');
   }
 
   // Validate with the same schema sign-up uses, so seeds can't drift from it

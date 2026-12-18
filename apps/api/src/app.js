@@ -9,8 +9,14 @@ import { errorHandler } from '#middlewares/errorHandler.js';
 import { notFound } from '#middlewares/notFound.js';
 import apiRoutes from '#routes/index.js';
 
-/** Builds the Express app without listening, so tests can drive it directly. */
-export function createApp() {
+/**
+ * Builds the Express app without listening, so tests can drive it directly.
+ *
+ * @param {{ ensureDatabase?: () => Promise<unknown> }} [options]
+ *   ensureDatabase is awaited before every request. Serverless hosts (api/index.js
+ *   on Vercel) pass connectDatabase, since no long-running process connects first.
+ */
+export function createApp({ ensureDatabase } = {}) {
   const app = express();
 
   app.set('trust proxy', 1);
@@ -37,6 +43,13 @@ export function createApp() {
   app.use(cors({ origin: env.clientOrigins, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
+
+  if (ensureDatabase) {
+    app.use(async (_req, _res, next) => {
+      await ensureDatabase();
+      next();
+    });
+  }
 
   app.use('/api/v1', apiRoutes);
 

@@ -1,0 +1,10 @@
+# Files `vercel deploy` must never upload from a local checkout.
+# (Git-triggered deployments only ever see committed files.)
+
+# Local secrets: production settings live in the Vercel project's env vars
+**/.env*
+
+# Rebuilt by Vercel
+**/node_modules
+**/dist
+.vercel

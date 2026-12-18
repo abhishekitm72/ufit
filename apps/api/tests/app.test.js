@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import mongoose from 'mongoose';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { signAccessToken } from '#core/security/tokens.js';
@@ -7,10 +8,14 @@ const app = createApp();
 const tokenFor = (role) => signAccessToken({ id: '64b7f0c2a1b2c3d4e5f60718', role, coach: null });
 
 describe('HTTP contract', () => {
-  it('reports health', async () => {
+  // These tests never connect a database, so health must report it as down
+  it('reports unhealthy while the database is down', async () => {
     const res = await request(app).get('/api/v1/health');
-    expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ success: true, data: { status: 'ok' } });
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({
+      success: false,
+      error: { code: 'SERVICE_UNAVAILABLE', message: expect.any(String) },
+    });
   });
 
   it('sets security headers', async () => {
@@ -44,6 +49,26 @@ describe('HTTP contract', () => {
     expect(res.body.error.details).toEqual(
       expect.arrayContaining([expect.objectContaining({ location: 'body', path: 'email' })]),
     );
+  });
+});
+
+describe('serverless database connection', () => {
+  it('connects before handling a request', async () => {
+    let calls = 0;
+    const serverless = createApp({ ensureDatabase: async () => calls++ });
+    const res = await request(serverless).get('/api/v1/users/me');
+    expect(calls).toBe(1);
+    expect(res.status).toBe(401); // reached the route
+  });
+
+  it('answers 503 when the database cannot be reached', async () => {
+    const serverless = createApp({
+      ensureDatabase: () =>
+        Promise.reject(new mongoose.Error.MongooseServerSelectionError('connect ECONNREFUSED')),
+    });
+    const res = await request(serverless).get('/api/v1/users/me');
+    expect(res.status).toBe(503);
+    expect(res.body.error.code).toBe('SERVICE_UNAVAILABLE');
   });
 });
 
